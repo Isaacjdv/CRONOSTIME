@@ -1,0 +1,222 @@
+/* ===================================== */
+/* 1. Reset Básico y Variables */
+/* ===================================== */
+:root {
+  --color-dark: #121212; /* Fondo principal muy oscuro */
+  --color-light-dark: #1e1e1e; /* Fondo de elementos */
+  --color-text-primary: #e0e0e0; /* Texto claro */
+  --color-accent: #007bff; /* Azul brillante para acciones primarias */
+  --color-delete: #dc3545; /* Rojo para eliminar */
+  --color-save: #28a745; /* Verde para guardar */
+  --color-cancel: #ffc107; /* Amarillo para cancelar */
+  --color-border: rgba(255, 255, 255, 0.1); /* Borde suave y transparente */
+  --shadow-dark: 0 4px 12px rgba(0, 0, 0, 0.5); /* Sombra oscura para profundidad */
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--color-dark);
+  color: var(--color-text-primary);
+  min-height: 100vh;
+}
+
+.dashboard-admin {
+  padding: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 40px;
+  font-weight: 300;
+  letter-spacing: 2px;
+  color: var(--color-accent); /* Color llamativo para el título */
+}
+
+/* ===================================== */
+/* 2. Header y Botones */
+/* ===================================== */
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  padding: 15px;
+  background-color: var(--color-light-dark);
+  border-radius: 10px;
+  box-shadow: var(--shadow-dark);
+}
+
+.admin-header h1 {
+    margin: 0;
+}
+
+.header-actions button {
+    margin-left: 10px;
+}
+
+/* Estilos de botones genéricos */
+button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  color: var(--color-dark); /* Color de texto oscuro para contraste */
+}
+
+.btn-primary {
+  background-color: var(--color-accent);
+  color: white;
+}
+
+.btn-secondary {
+  background-color: var(--color-text-primary);
+  color: var(--color-dark);
+}
+
+.btn-primary:hover, .btn-secondary:hover {
+  opacity: 0.8;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 123, 255, 0.3);
+}
+
+/* Estilos específicos de la tabla */
+.btn-edit {
+  background-color: var(--color-accent);
+  color: white;
+}
+.btn-delete {
+  background-color: var(--color-delete);
+  color: white;
+  margin-left: 5px;
+}
+.btn-save {
+  background-color: var(--color-save);
+  color: white;
+}
+.btn-cancel {
+  background-color: var(--color-cancel);
+  color: var(--color-dark);
+  margin-left: 5px;
+}
+
+/* ===================================== */
+/* 3. Búsqueda */
+/* ===================================== */
+.search-container {
+  margin-bottom: 25px;
+  display: flex;
+  justify-content: center;
+}
+
+.search-input {
+  padding: 12px 20px;
+  width: 100%;
+  max-width: 400px;
+  border: 1px solid var(--color-border);
+  border-radius: 25px;
+  background-color: rgba(30, 30, 30, 0.7); /* Ligeramente transparente */
+  color: var(--color-text-primary);
+  font-size: 16px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.search-input::placeholder {
+  color: rgba(224, 224, 224, 0.5);
+}
+
+.search-input:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 10px rgba(0, 123, 255, 0.5);
+}
+
+/* ===================================== */
+/* 4. Tabla de Usuarios */
+/* ===================================== */
+.user-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  box-shadow: var(--shadow-dark);
+  border-radius: 10px;
+  overflow: hidden; /* Para que el borde redondeado se aplique a las celdas */
+  background-color: rgba(30, 30, 30, 0.8); /* Fondo semi-transparente de la tabla */
+}
+
+.user-table th, .user-table td {
+  padding: 15px;
+  text-align: left;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.user-table th {
+  background-color: rgba(0, 123, 255, 0.2); /* Header con tinte azul */
+  font-weight: 600;
+  color: white;
+  text-transform: uppercase;
+  font-size: 0.9em;
+}
+
+/* Filas */
+.user-table tbody tr {
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.user-table tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.05); /* Ligerísimo resaltado al pasar el mouse */
+}
+
+/* Fila en modo edición */
+.editing-row {
+  background-color: rgba(255, 255, 0, 0.1) !important; /* Resalta la fila que se está editando */
+  box-shadow: 0 0 10px rgba(255, 255, 0, 0.3);
+}
+
+/* Celdas de acciones */
+.actions-cell {
+  white-space: nowrap; /* Evita que los botones se envuelvan */
+}
+
+/* Imagen de perfil */
+.user-table img {
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border: 2px solid var(--color-accent);
+}
+
+/* ===================================== */
+/* 5. Estilos para los Inputs de Edición */
+/* ===================================== */
+
+.user-table input[type="text"], 
+.user-table input[type="email"] {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--color-accent);
+  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.1); /* Fondo claro en el input */
+  color: var(--color-text-primary);
+  font-size: 1em;
+  box-sizing: border-box; /* Incluye padding y border en el ancho */
+  transition: border-color 0.3s;
+}
+
+.user-table input:focus {
+  border-color: #00bfff; /* Un azul más claro al enfocar */
+  outline: none;
+}
+
+/* Mensaje de no resultados */
+.no-results {
+    text-align: center;
+    padding: 20px;
+    font-style: italic;
+    color: rgba(224, 224, 224, 0.7);
+}

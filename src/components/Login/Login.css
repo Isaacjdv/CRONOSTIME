@@ -1,0 +1,177 @@
+    /* --- Configuración Global e Importación de Fuente --- */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+    body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: 'Inter', sans-serif;
+    box-sizing: border-box;
+    }
+
+    *, *:before, *:after {
+    box-sizing: inherit;
+    }
+
+    /* ======================================= */
+    /* --- CONTENEDOR PRINCIPAL (FONDO) --- */
+    /* ======================================= */
+    .login-container {
+    height: 100vh;
+    width: 100vw;
+    
+    /* Centrar la tarjeta de login */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    /* --- ¡EL NUEVO FONDO! --- */
+    /* Un gradiente más complejo y vibrante */
+    background: linear-gradient(
+        -45deg, 
+        #0f172a, /* Azul noche */
+        #1944bd, /* Azul brillante */
+        #2a5eb3, /* Azul cielo */
+        #f97316  /* Naranja (como un atardecer) */
+    );
+    /* Animación del fondo */
+    background-size: 400% 400%;
+    animation: animatedGradient 25s ease-in-out infinite;
+    
+    /* Añadimos un patrón sutil de "ruido" para textura */
+    background-image: 
+        radial-gradient(at 0% 0%, hsla(0,0%,100%,.04) 0, transparent 50%), 
+        radial-gradient(at 100% 0%, hsla(0,0%,100%,.04) 0, transparent 50%),
+        linear-gradient(
+        -45deg, 
+        #0f172a, #1d4ed8, #2353a0, #f97316
+        );
+    }
+
+    /* ======================================= */
+    /* --- TARJETA DE LOGIN (GLASSMORPHISM) --- */
+    /* ======================================= */
+    .login-card {
+    /* --- El efecto "Vidrio" --- */
+    background: rgba(255, 255, 255, 0.1); /* Fondo blanco semi-transparente */
+    backdrop-filter: blur(20px); /* ¡El desenfoque! */
+    -webkit-backdrop-filter: blur(20px); /* Para Safari */
+    border: 1px solid rgba(255, 255, 255, 0.2); /* Borde sutil */
+    /* -------------------------- */
+    
+    border-radius: 16px; /* Bordes más redondeados para el vidrio */
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37); /* Sombra más pronunciada */
+    
+    padding: 2.5rem 3rem;
+    width: 90%;
+    max-width: 420px;
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    
+    animation: fadeIn 0.8s ease-out;
+    }
+
+    /* --- Elementos DENTRO de la tarjeta --- */
+
+    .branding-logo {
+    width: 120px; /* Logo más grande y centrado */
+    height: auto;
+    margin-bottom: 1rem;
+    }
+
+    /* El texto AHORA ES BLANCO para ser legible */
+    .login-card h2 {
+    margin: 0;
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: #ffffff;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.2); /* Sombra para legibilidad */
+    }
+
+    .login-subtitle {
+    margin: 0.5rem 0 1.5rem 0;
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.85); /* Blanco semi-transparente */
+    font-weight: 300;
+    }
+
+    .google-button-wrapper {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    border-radius: 8px; /* Redondear el contenedor del botón */
+    }
+
+    .google-button-wrapper:hover {
+    transform: translateY(-4px) scale(1.03); /* Efecto "lift" más fuerte */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .weather-phrase {
+    font-size: 0.9rem;
+    font-weight: 300;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.9);
+    opacity: 0;
+    min-height: 50px; /* Altura para evitar saltos */
+    margin-top: 1.5rem; /* Espacio después del botón */
+    margin-bottom: 0;
+    transition: opacity 0.5s ease-in-out;
+    }
+
+    .weather-phrase.visible {
+    opacity: 1;
+    }
+
+
+    /* ======================================= */
+    /* --- RESPONSIVIDAD (MÓVILES) --- */
+    /* ======================================= */
+
+    @media (max-width: 768px) {
+    .login-card {
+        width: 90%;
+        padding: 2rem;
+        /* Reducimos el blur en móvil por rendimiento */
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+    }
+
+    .login-card h2 {
+        font-size: 1.75rem;
+    }
+    
+    .branding-logo {
+        width: 100px;
+    }
+    }
+
+    /* ======================================= */
+    /* --- KEYFRAMES (Animaciones) --- */
+    /* ======================================= */
+
+    /* Animación del fondo */
+    @keyframes animatedGradient {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+    }
+
+    /* Animación de entrada para la tarjeta */
+    @keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    }
